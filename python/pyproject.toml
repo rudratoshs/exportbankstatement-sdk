@@ -1,0 +1,16 @@
+[project]
+name = "export-bank-statement"
+version = "1.0.0"
+description = "Official Python client for the Export Bank Statement API (standard library only)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["bank-statement", "pdf", "ofx", "qbo", "csv", "api", "reconciliation"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.exportbankstatement.com/docs/api"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

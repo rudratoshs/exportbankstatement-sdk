@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Export Bank Statement API",
+    "description": "Convert bank statement PDFs to reconciled, structured data. Set the `apiKey` and `baseUrl` collection variables. Tracks https://www.exportbankstatement.com/api/v1/openapi.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://www.exportbankstatement.com/api/v1" },
+    { "key": "apiKey", "value": "ebs_test_xxxxxxxxxxxxxxxxxxxxxxxx" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{apiKey}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Convert (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/convert?format=json",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"],
+          "query": [{ "key": "format", "value": "json" }]
+        },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] },
+        "description": "Convert a PDF and return structured JSON. Add header `Idempotency-Key` to make retries safe."
+      }
+    },
+    {
+      "name": "Convert (CSV)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/convert?format=csv", "host": ["{{baseUrl}}"], "path": ["convert"], "query": [{ "key": "format", "value": "csv" }] },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] }
+      }
+    },
+    {
+      "name": "Convert (XLSX)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/convert?format=xlsx", "host": ["{{baseUrl}}"], "path": ["convert"], "query": [{ "key": "format", "value": "xlsx" }] },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] }
+      }
+    },
+    {
+      "name": "Convert (OFX)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/convert?format=ofx&currency=GBP",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"],
+          "query": [{ "key": "format", "value": "ofx" }, { "key": "currency", "value": "GBP" }]
+        },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] }
+      }
+    },
+    {
+      "name": "Convert (QBO)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/convert?format=qbo&currency=USD",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"],
+          "query": [{ "key": "format", "value": "qbo" }, { "key": "currency", "value": "USD" }]
+        },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] }
+      }
+    },
+    {
+      "name": "Account & usage",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/account", "host": ["{{baseUrl}}"], "path": ["account"] },
+        "description": "Plan, period, used, limit, remaining, reset for the calling key."
+      }
+    }
+  ]
+}
